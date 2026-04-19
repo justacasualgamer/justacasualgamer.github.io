@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustACasualGamer - Homepage</title>
+    <style>
+        p {
+            color: rgba(0, 0, 0, 0.387);
+        }
+        #t {
+            transition: 0.5s;
+        }
+        #t:hover {
+            color: white;
+            background-color: black;
+            cursor: pointer;
+        }
+        h1, p, #s, #n {
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        #i {
+            width: 40rem;
+            height: 20rem;
+        }
+        #i, #s, #n {
+            display: block;
+            margin: auto;
+        }
+        #f {
+            color: white;
+        }
+        footer {
+            background-color: black;
+            padding: 2px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="t"></h1>
+    <p id="p">Refresh the page to get new titles</p>
+    <hr>
+    <iframe src="brainfujs" frameborder="1" id="i"></iframe>
+    <select id="s">
+        <option value="brainfujs">brainfujs</option>
+        <option value="firstproject">firstproject</option>
+        <option value="project4">project4</option>
+        <option value="loginexample">loginexample</option>
+        <option value="notifytest">notifytest</option>
+        <option value="secondproject">secondproject</option>
+        <option value="fakeInput">fakeInput</option>
+    </select>
+    <footer>
+        <p id="f">Makeright &#169 2026 me. Most rights weren't reserved. (and probably will never be)</p>
+    </footer>
+    <button disabled="disabled" id="n" onclick="normalizer()">Nutton</button>
+    <script>
+        const h = document.getElementById("t");
+        const r = ["casual guy who likes gaming (and coding)", "Title here", "<h1 id=\"t\">Hello</h1>", "A very normal website of mine", "JavaScript is awesome", "My [Prmeiem] Engrrrish is revy gdoo. Thnkakas fror lkkoooking ta ts wbesiet.", "6th grader who likes to GutHib. Go check out guthib.com btw. Absolutely awesome."];
+        h.textContent = r[Math.floor(Math.random()*7)]
+        document.getElementById("s").addEventListener("change", () => {
+            document.getElementById("i").src = document.getElementById("s").value;
+        });
+        h.addEventListener("mousedown", () => {
+            if (!localStorage.getItem("h1text")) {
+                localStorage.setItem("h1text", "awts gege");
+                h.textContent = "awts gege";
+                document.getElementById("p").textContent = "Refresh the page";
+            }
+        });
+        if (localStorage.getItem("h1text")) {
+            h.textContent = localStorage.getItem("h1text");
+            document.getElementById("p").style.display = "none";
+            document.getElementById("n").disabled = null;
+        }
+        function normalizer() {
+            const a = prompt("What would you like to change the title text to? (nothing to revert back to normal random ones)");
+            if (a == "") {
+                localStorage.removeItem("h1text");
+                location.reload();
+            } else {
+                localStorage.setItem("h1text", a);
+                h.textContent = a;
+            }
+        }
+    </script>
+</body>
+</html>
